@@ -11,8 +11,27 @@ function App() {
   const [editingId, setEditingId] = useState(null);
   const [draggedIndex, setDraggedIndex] = useState(null);
 
- 
+   // Add or remove columns
+  const updateColumns = (count) => {
+    let updated = [...columns];
 
+    if (count > updated.length) {
+      for (let i = updated.length + 1; i <= count; i++) {
+        updated.push({
+          id: Date.now() + i,
+          title: `Column ${i}`,
+          color: "#f8f9fa",
+        });
+      }
+    } else {
+      updated = updated.slice(0, count);
+    }
+
+    setColumns(updated);
+    setColumnCount(count);
+  };
+
+ 
   return (
     <div className="container py-4">
       <h1 className="text-center mb-4">
