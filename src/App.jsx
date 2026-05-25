@@ -30,6 +30,45 @@ function App() {
     setColumns(updated);
     setColumnCount(count);
   };
+ // Edit column
+  const handleEdit = (id, field, value) => {
+    const updated = columns.map((col) =>
+      col.id === id ? { ...col, [field]: value } : col
+    );
+
+    setColumns(updated);
+  };
+
+  // Move columns
+  const moveColumn = (currentIndex, newIndex) => {
+    if (newIndex < 0 || newIndex >= columns.length) return;
+
+    const updated = [...columns];
+
+    const [removed] = updated.splice(currentIndex, 1);
+
+    updated.splice(newIndex, 0, removed);
+
+    setColumns(updated);
+  };
+
+  // Drag Start
+  const handleDragStart = (index) => {
+    setDraggedIndex(index);
+  };
+
+  // Drop
+  const handleDrop = (index) => {
+    const updated = [...columns];
+
+    const draggedItem = updated[draggedIndex];
+
+    updated.splice(draggedIndex, 1);
+
+    updated.splice(index, 0, draggedItem);
+
+    setColumns(updated);
+  };
 
   return (
     <div className="container py-4">
